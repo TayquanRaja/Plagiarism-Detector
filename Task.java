@@ -10,7 +10,7 @@ public class Task implements Serializable {
     private HashSet<String> wordsA;
     private HashSet<String> wordsB;
     private int taskIndex;
-    private String taskType;
+    private String taskType;  // Add this field
     
     // Constructor for regular tasks (document pairs)
     public Task(String taskId, String docNameA, String docNameB, 
@@ -24,7 +24,7 @@ public class Task implements Serializable {
         this.taskType = "PLAGIARISM";
     }
     
-    // Constructor for internet tasks - NOTE: docNameB is null, and taskType is last parameter
+    // Constructor for internet tasks - DIFFERENT signature (no docNameB, taskType at end)
     public Task(String taskId, String docNameA, HashSet<String> wordsA, 
                 int taskIndex, String taskType) {
         this.taskId = taskId;
@@ -33,7 +33,7 @@ public class Task implements Serializable {
         this.wordsA = wordsA;
         this.wordsB = new HashSet<>();
         this.taskIndex = taskIndex;
-        this.taskType = taskType;  // "INTERNET"
+        this.taskType = taskType;
     }
     
     // Getters
